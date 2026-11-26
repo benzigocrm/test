@@ -1,0 +1,23 @@
+services:
+  bot:
+    build: .
+    environment:
+      CONFIG_PATH: config/local.yaml
+    ports:
+      - "8090:8080"
+    volumes:
+      - ./exchange:/app/data
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: bakery
+      POSTGRES_PASSWORD: bakery
+      POSTGRES_DB: bakery
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

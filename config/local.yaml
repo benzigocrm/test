@@ -1,0 +1,15 @@
+env: local
+http_addr: ":8081"
+poll_interval: 3s
+postgres:
+  host: localhost
+  port: 5432
+  user: bakery
+  password: bakery
+  database: bakery
+  max_conns: 4
+folders:
+  inbound: /app/exchange/inbound
+  archive: /app/exchange/archive
+  quarantine: /app/exchange/quarantine
+  outbound: /app/exchange/outbound
