@@ -1,4 +1,4 @@
-.PHONY: up down reset logs test generate psql
+.PHONY: up down reset logs test generate psql db run
 
 up:
 	mkdir -p exchange/inbound
@@ -24,3 +24,14 @@ generate:
 
 psql:
 	docker compose exec postgres psql -U bakery bakery
+
+# PostgreSQL only, published on localhost:5433, for running the bot on the host
+db:
+	docker compose up -d postgres
+	@until docker compose exec -T postgres pg_isready -U bakery -q; do sleep 1; done
+
+# The bot on the host with config/dev.yaml; stops the bot container so port 8090 is free
+run: db
+	-docker compose stop bot
+	mkdir -p exchange/inbound
+	CONFIG_PATH=config/dev.yaml go run ./cmd/bot

@@ -1,0 +1,16 @@
+# For running the bot on the host (make run, IDE debugger) against PostgreSQL in Docker.
+env: local
+http_addr: ":8090"
+poll_interval: 3s
+postgres:
+  host: localhost
+  port: 5433
+  user: bakery
+  password: bakery
+  database: bakery
+  max_conns: 4
+folders:
+  inbound: exchange/inbound
+  archive: exchange/archive
+  quarantine: exchange/quarantine
+  outbound: exchange/outbound

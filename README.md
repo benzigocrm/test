@@ -44,6 +44,19 @@ make reset      # остановить, удалить базу и файлы о
 Сервис опрашивает `inbound` раз в несколько секунд. Чтобы начать с чистого состояния:
 `make reset && make up && make generate`.
 
+### Запуск без Docker и отладка
+
+PostgreSQL остаётся в Docker (порт 5433 на localhost), сервис запускается на хосте с `config/dev.yaml`:
+
+```bash
+make db         # только PostgreSQL
+make run        # go run ./cmd/bot; контейнер бота останавливается, чтобы освободить порт 8090
+```
+
+Для отладчика в IDE уже есть конфигурации `bot`: `.vscode/launch.json` (VS Code) и `.run/bot.run.xml` (GoLand).
+Обе запускают `./cmd/bot` из корня проекта с `CONFIG_PATH=config/dev.yaml`. Перед запуском выполните `make db`.
+Файлы обмена те же: `exchange/` в корне проекта.
+
 ## Что должно получиться
 
 После `make generate` на чистом состоянии:

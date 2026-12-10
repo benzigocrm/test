@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "bot",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${workspaceFolder}/cmd/bot",
+      "cwd": "${workspaceFolder}",
+      "env": { "CONFIG_PATH": "config/dev.yaml" }
+    }
+  ]
+}

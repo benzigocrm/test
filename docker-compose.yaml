@@ -12,6 +12,8 @@ services:
 
   postgres:
     image: postgres:17-alpine
+    ports:
+      - "127.0.0.1:5433:5432"
     environment:
       POSTGRES_USER: bakery
       POSTGRES_PASSWORD: bakery

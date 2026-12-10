@@ -1,0 +1,14 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="bot" type="GoApplicationRunConfiguration" factoryName="Go Application">
+    <module name="bakery-bot" />
+    <working_directory value="$PROJECT_DIR$" />
+    <envs>
+      <env name="CONFIG_PATH" value="config/dev.yaml" />
+    </envs>
+    <kind value="PACKAGE" />
+    <package value="bakery_bot/cmd/bot" />
+    <directory value="$PROJECT_DIR$" />
+    <filePath value="$PROJECT_DIR$/cmd/bot/main.go" />
+    <method v="2" />
+  </configuration>
+</component>
